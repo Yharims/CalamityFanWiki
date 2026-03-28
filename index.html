@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calamity Mod Wiki</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Cinzel:wght@600;800&display=swap');
+        
+        :root {
+            --p: #ff6b35;
+            --s: #c72c41;
+            --a: #ffd700;
+            --d: #0a0a0a;
+            --c: #161616;
+            --t: #f0f0f0;
+            --m: #888;
+            --g: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            background: var(--d);
+            color: var(--t);
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+        }
+
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(199, 44, 65, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.9) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 3px solid var(--p);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .hc {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .li {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--p), var(--s));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 25px rgba(255, 107, 53, 0.5);
+            animation: glow 2.5s ease-in-out infinite;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 107, 53, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.7); }
+        }
+
+        .lt {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--p), var(--a));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .search {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            padding-left: 3.5rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 107, 53, 0.25);
+            border-radius: 30px;
+            color: var(--t);
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .search input:focus {
+            border-color: var(--p);
+            background: rgba(255, 107, 53, 0.1);
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.25);
+        }
+
+        .search input::placeholder {
+            color: var(--m);
+            font-weight: 600;
+        }
+
+        .si {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--p);
+            font-size: 1.2rem;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+            padding: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .nc {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .nb {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 107, 53, 0.25);
+            color: var(--t);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nb:hover, .nb.active {
+            background: var(--p);
+            border-color: var(--p);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 2.5rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, var(--a));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: reveal 1.2s ease-out;
+            letter-spacing: 2px;
+            text-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--m);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        .vb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 107, 53, 0.15);
+            border: 2px solid var(--p);
+            border-radius: 30px;
+            font-size: 1rem;
+            color: var(--a);
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .st {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--p);
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--c);
+            border: 2px solid rgba(255, 107, 53, 0.15);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--t);
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--p);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.25);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--a);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            color: var(--m);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .card-stats {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: var(--a);
+            font-weight: 700;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .boss-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .boss-item {
+            display: flex;
+            align-items: stretch;
+            gap: 1.5rem;
+            background: var(--c);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 107, 53, 0.15);
+            transition: all 0.4s;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .boss-item:hover {
+            border-color: var(--p);
+            transform: translateX(15px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .boss-icon-wrap {
+            width: 90px;
+            min-height: 120px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(199, 44, 65, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border-right: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .boss-content {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        .boss-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .boss-name {
+            font-family: 'Cinzel', serif;
+            color: var(--a);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .boss-phase {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .phase-pre { background: #4ade80; color: #000; }
+        .phase-early { background: #60a5fa; color: #000; }
+        .phase-mid { background: #fbbf24; color: #000; }
+        .phase-late { background: #a78bfa; color: #fff; }
+        .phase-god { background: #f87171; color: #fff; }
+        .phase-exo { background: #ff0040; color: #fff; box-shadow: 0 0 15px rgba(255, 0, 64, 0.4); }
+
+        .boss-hp {
+            color: #ff6b6b;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .boss-desc {
+            color: var(--m);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .spawn-box {
+            background: rgba(255, 107, 53, 0.08);
+            border: 2px solid rgba(255, 107, 53, 0.25);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .spawn-title {
+            color: var(--p);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spawn-item {
+            color: var(--a);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .recipe {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .ingredient {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .craft-station {
+            color: var(--p);
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .alt-spawn {
+            color: var(--m);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .crafting-sim {
+            background: var(--c);
+            border-radius: 30px;
+            padding: 2.5rem;
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            margin-top: 2rem;
+        }
+
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 90px);
+            gap: 12px;
+            margin: 2rem auto;
+            justify-content: center;
+        }
+
+        .slot {
+            width: 90px;
+            height: 90px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 107, 53, 0.25);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slot:hover {
+            border-color: var(--p);
+            background: rgba(255, 107, 53, 0.15);
+            transform: scale(1.05);
+        }
+
+        .slot.filled {
+            background: rgba(255, 107, 53, 0.25);
+            border-color: var(--p);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .result {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 4px solid var(--a);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin: 1.5rem auto;
+            animation: rpulse 2.5s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes rpulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.6); }
+        }
+
+        .wiki-frame {
+            width: 100%;
+            height: 85vh;
+            border: 3px solid var(--p);
+            border-radius: 24px;
+            margin-top: 2rem;
+            background: var(--c);
+        }
+
+        .fb {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .fbn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.25);
+            color: var(--t);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .fbn:hover, .fbn.active {
+            background: var(--p);
+            border-color: var(--p);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .external-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .ext-link {
+            background: var(--c);
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--t);
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .ext-link:hover {
+            border-color: var(--p);
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .ext-link h4 {
+            color: var(--a);
+            margin-bottom: 0.8rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+        }
+
+        .ext-link p {
+            color: var(--m);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--d);
+            border-top: 2px solid rgba(255, 107, 53, 0.2);
+            padding: 3rem 0;
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        .fc {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .fl {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .fl a {
+            color: var(--m);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+        }
+
+        .fl a:hover {
+            color: var(--p);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--c);
+            border: 3px solid var(--p);
+            border-radius: 30px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 107, 53, 0.4);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            color: var(--a);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .modal-text {
+            color: var(--t);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .modal-subtext {
+            color: var(--m);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--p), var(--s));
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-no {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: var(--t);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-no:hover {
+            border-color: var(--m);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .boss-item { flex-direction: column; }
+            .boss-icon-wrap { width: 100%; min-height: 80px; border-right: none; border-bottom: 2px solid rgba(255, 107, 53, 0.2); }
+            .hc { flex-direction: column; }
+            .search { max-width: 100%; }
+            .craft-grid { grid-template-columns: repeat(3, 70px); }
+            .slot { width: 70px; height: 70px; }
+            .modal-box { padding: 1.5rem; }
+        }
+    
+        /* CHATBOT STYLES */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 380px;
+            max-width: calc(100vw - 50px);
+            background: var(--c);
+            border: 3px solid var(--p);
+            border-radius: 24px;
+            z-index: 2000;
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.4);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .chat-widget.minimized {
+            transform: translateY(calc(100% - 60px));
+        }
+        .chat-header {
+            background: linear-gradient(135deg, var(--p), var(--s));
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .chat-header:hover { filter: brightness(1.1); }
+        #chatToggle { transition: transform 0.3s; }
+        .chat-widget.minimized #chatToggle { transform: rotate(180deg); }
+        .chat-body {
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            background: var(--d);
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .msg {
+            max-width: 85%;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            animation: msgPop 0.3s ease-out;
+        }
+        @keyframes msgPop {
+            from { opacity: 0; transform: translateY(10px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .msg.user {
+            background: var(--p);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .msg.bot {
+            background: var(--g);
+            color: var(--t);
+            align-self: flex-start;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-bottom-left-radius: 4px;
+        }
+        .msg.bot.nobruh {
+            background: linear-gradient(135deg, #2a0000, #1a0000);
+            border-color: #ff0040;
+            color: #ff6b6b;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-align: center;
+            animation: noBruhShake 0.5s ease-out;
+        }
+        @keyframes noBruhShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            gap: 0.8rem;
+            background: var(--c);
+            border-top: 2px solid rgba(255, 107, 53, 0.2);
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 107, 53, 0.25);
+            border-radius: 20px;
+            color: var(--t);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .chat-input input:focus {
+            border-color: var(--p);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+        }
+        .chat-input button {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--p), var(--s));
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-input button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.5);
+        }
+        .typing {
+            display: flex;
+            gap: 4px;
+            padding: 1rem 1.5rem;
+        }
+        .typing span {
+            width: 8px;
+            height: 8px;
+            background: var(--p);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+        @media (max-width: 768px) {
+            .chat-widget {
+                width: calc(100vw - 30px);
+                right: 15px;
+                bottom: 15px;
+            }
+            .chat-body { height: 400px; }
+        }
+</style>
+<base target="_blank">
+    <script src="https://js.puter.com/v2/"></script>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg"></div>
+    
+    <!-- CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <span class="modal-icon" id="modalIcon">🔗</span>
+            <div class="modal-title" id="modalTitle">External Link</div>
+            <div class="modal-text" id="modalText">Would you like to visit the official Calamity Wiki for more detailed information?</div>
+            <div class="modal-subtext">You'll stay on this page if you choose "No thanks!"</div>
+            <div class="modal-buttons">
+                <button class="btn-yes" onclick="confirmYes()">🚀 Sure!</button>
+                <button class="btn-no" onclick="confirmNo()">✋ No thanks!</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="hc">
+            <a href="#" class="logo" onclick="show('home', this)">
+                <div class="li">⚔️</div>
+                <div class="lt">CALAMITY</div>
+            </a>
+            <div class="search">
+                <span class="si">🔍</span>
+                <input type="text" placeholder="Search bosses, items, recipes..." id="sq" onkeyup="search()">
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nc">
+            <button class="nb active" onclick="show('home', this)">🏠 Home</button>
+            <button class="nb" onclick="show('bosses', this)">👹 All Bosses</button>
+            <button class="nb" onclick="show('craft', this)">🔨 Crafting</button>
+            <button class="nb" onclick="show('wiki', this)">📖 Wiki</button>
+            <button class="nb" onclick="show('links', this)">🔗 Links</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HOME -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Calamity Mod</h1>
+                <p>The ultimate Terraria mod with 30+ bosses, 2,400+ items, and epic crafting trees. All boss summoning recipes documented with optional wiki links.</p>
+                <div class="vb">⚔️ v2.0.4.001 | 30+ Bosses | Optional Wiki Links</div>
+            </div>
+            
+            <div class="grid">
+                <div class="card" onclick="show('bosses', this)">
+                    <span class="card-icon">👹</span>
+                    <h3>Complete Boss Guide</h3>
+                    <p>All 22+ bosses with exact summoning recipes, HP values, and crafting stations. Click any boss for optional wiki details.</p>
+                    <div class="card-stats">
+                        <span class="stat">22 Bosses</span>
+                        <span class="stat">Full Recipes</span>
+                        <span class="stat">6 Tiers</span>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="show('craft', this)">
+                    <span class="card-icon">🔨</span>
+                    <h3>Crafting Simulator</h3>
+                    <p>Interactive crafting grid with Exoblade, Exo Armor, Auric Bars, Shadowspec, and Ascendant Essence recipes.</p>
+                    <div class="card-stats">
+                        <span class="stat">Exoblade</span>
+                        <span class="stat">Exo Armor</span>
+                        <span class="stat">All Bars</span>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="askWiki('https://calamitymod.wiki.gg/wiki/Exoblade', 'Exoblade', '⚔️')">
+                    <span class="card-icon">⚔️</span>
+                    <h3>Exoblade</h3>
+                    <p>The ultimate endgame melee weapon. 4,500 damage, dimension-cutting strikes. Click for optional wiki details.</p>
+                    <div class="card-stats">
+                        <span class="stat">4,500 Dmg</span>
+                        <span class="stat">Rarity 16</span>
+                        <span class="stat">Endgame</span>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="askWiki('https://calamitymod.wiki.gg/wiki/Exo_Armor', 'Exo Armor', '🤖')">
+                    <span class="card-icon">🤖</span>
+                    <h3>Exo Armor</h3>
+                    <p>Titan-class exosuit with 128 defense, +50% damage, +25% crit chance, and double flight time.</p>
+                    <div class="card-stats">
+                        <span class="stat">128 Def</span>
+                        <span class="stat">+50% Dmg</span>
+                        <span class="stat">Rarity 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALL BOSSES -->
+        <section id="bosses" class="section">
+            <div class="st">👹 Complete Boss Encyclopedia</div>
+            <p style="color: var(--m); margin-bottom: 2rem; font-weight: 600;">Click any boss for optional detailed wiki information. All core info stays on this page!</p>
+            
+            <div class="boss-timeline" id="bossList"></div>
+        </section>
+
+        <!-- CRAFTING -->
+        <section id="craft" class="section">
+            <div class="st">🔨 Interactive Crafting Simulator</div>
+            
+            <div class="crafting-sim">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                    <div>
+                        <h3 style="color: var(--p); margin-bottom: 1.5rem; font-family: 'Cinzel'; font-size: 1.3rem;">Crafting Grid</h3>
+                        <div class="craft-grid" id="cg">
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                            <div class="slot" onclick="tg(this)"></div>
+                        </div>
+                        <p style="text-align: center; color: var(--m); font-weight: 600;">Click slots to add materials</p>
+                        
+                        <div class="fb" style="margin-top: 1.5rem; justify-content: center;">
+                            <button class="fbn" onclick="cc()">🗑️ Clear</button>
+                            <button class="fbn" onclick="loadExo()">⚔️ Exoblade</button>
+                            <button class="fbn" onclick="loadHelm()">🤖 Exo Helmet</button>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <h3 style="color: var(--a); margin-bottom: 1.5rem; font-family: 'Cinzel'; font-size: 1.3rem;">Result</h3>
+                        <div class="result" id="res">❓</div>
+                        <div id="rd" style="margin-top: 1rem;">
+                            <p style="color: var(--m); font-weight: 600;">Select a recipe or add materials</p>
+                        </div>
+                        <div style="margin-top: 2rem; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 16px;">
+                            <div style="color: var(--p); font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">Crafting Station</div>
+                            <div id="cs" style="color: var(--a); font-weight: 700; font-size: 1.1rem;">✋ Hand</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2.5rem;">
+                    <h4 style="color: var(--a); margin-bottom: 1rem; font-family: 'Cinzel'; font-size: 1.2rem;">Quick Recipe Loaders</h4>
+                    <div class="fb">
+                        <button class="fbn" onclick="loadExo()">⚔️ Exoblade</button>
+                        <button class="fbn" onclick="loadHelm()">🤖 Exo Helmet</button>
+                        <button class="fbn" onclick="loadAuric()">⚜️ Auric Bar</button>
+                        <button class="fbn" onclick="loadShadow()">⚫ Shadowspec Bar</button>
+                        <button class="fbn" onclick="loadAsc()">✨ Ascendant Essence</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WIKI -->
+        <section id="wiki" class="section">
+            <div class="st">📖 Live Wiki Browser</div>
+            <div class="fb">
+                <button class="fbn active" onclick="loadWiki('https://calamitymod.wiki.gg/wiki/Exoblade')">Exoblade</button>
+                <button class="fbn" onclick="loadWiki('https://calamitymod.wiki.gg/wiki/Exo_Armor')">Exo Armor</button>
+                <button class="fbn" onclick="loadWiki('https://calamitymod.wiki.gg/wiki/Category:Weapons')">All Weapons</button>
+                <button class="fbn" onclick="loadWiki('https://calamitymod.wiki.gg/wiki/Category:Bosses')">All Bosses</button>
+                <button class="fbn" onclick="loadWiki('https://calamitymod.wiki.gg/wiki/Category:Crafting_materials')">Materials</button>
+            </div>
+            <iframe id="wf" class="wiki-frame" src="https://calamitymod.wiki.gg/wiki/Exoblade"></iframe>
+        </section>
+
+        <!-- LINKS -->
+        <section id="links" class="section">
+            <div class="st">🔗 Official Resources</div>
+            <div class="external-links">
+                <a class="ext-link" href="#" onclick="askWiki('https://calamitymod.wiki.gg', 'Official Calamity Wiki', '📖'); return false;">
+                    <h4>📖 Official Wiki</h4>
+                    <p>Complete database of all 2,400+ items</p>
+                </a>
+                <a class="ext-link" href="#" onclick="askWiki('https://terraria.wiki.gg', 'Terraria Wiki', '🌳'); return false;">
+                    <h4>🌳 Terraria Wiki</h4>
+                    <p>Base game information</p>
+                </a>
+                <a class="ext-link" href="#" onclick="askWiki('https://calamitymod.gg', 'Download Page', '⬇️'); return false;">
+                    <h4>⬇️ Download</h4>
+                    <p>Get the latest version</p>
+                </a>
+                <a class="ext-link" href="#" onclick="askWiki('https://discord.gg/calamity', 'Discord Server', '💬'); return false;">
+                    <h4>💬 Discord</h4>
+                    <p>200,000+ players</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="fc">
+            <div class="fl">
+                <a href="#" onclick="askWiki('https://calamitymod.wiki.gg', 'Official Wiki', '📖'); return false;">Wiki</a>
+                <a href="#" onclick="askWiki('https://discord.gg/calamity', 'Discord', '💬'); return false;">Discord</a>
+                <a href="#" onclick="askWiki('https://calamitymod.gg', 'Download', '⬇️'); return false;">Download</a>
+                <a href="#" onclick="askWiki('https://github.com/CalamityTeam', 'GitHub', '💻'); return false;">GitHub</a>
+            </div>
+            <p style="color: var(--m); font-weight: 600;">Calamity Mod Wiki Hub © 2026 | Optional Wiki Links Edition</p>
+        </div>
+    </footer>
+
+    <script>
+        // MODAL SYSTEM
+        let pendingUrl = '';
+        
+        function askWiki(url, title, icon) {
+            pendingUrl = url;
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = 'Visit ' + title;
+            document.getElementById('modalText').textContent = 'Would you like to visit the official Calamity Wiki for more detailed information about ' + title + '?';
+            document.getElementById('confirmModal').classList.add('active');
+        }
+        
+        function confirmYes() {
+            document.getElementById('confirmModal').classList.remove('active');
+            if(pendingUrl) window.open(pendingUrl, '_blank');
+            pendingUrl = '';
+        }
+        
+        function confirmNo() {
+            document.getElementById('confirmModal').classList.remove('active');
+            pendingUrl = '';
+            // Stay on current page - user gets to keep using the site
+        }
+        
+        // Close modal on backdrop click
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if(e.target === this) confirmNo();
+        });
+
+        // ALL BOSSES DATA
+        const bosses = [
+            // PRE-HARDMODE
+            {
+                icon: '🐍', name: 'Desert Scourge', phase: 'pre', hp: '3,000 / 4,800 / 6,000 / 7,200',
+                desc: 'A dried-out husk of the once-mighty ocean worm, dwelling in desert sands.',
+                summon: 'Desert Medallion',
+                recipe: ['🦴 Antlion Mandible x5', '🏖️ Sand Block x50', '🌵 Cactus x15'],
+                station: 'Demon/Crimson Altar',
+                alt: 'Kill 100 desert enemies',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Desert_Scourge'
+            },
+            {
+                icon: '🦀', name: 'Crabulon', phase: 'pre', hp: '4,500 / 7,200 / 9,000 / 10,800',
+                desc: 'A giant mushroom crab residing in the Glowing Mushroom biome.',
+                summon: 'Decapodita Sprout',
+                recipe: ['🍄 Glowing Mushroom x50', '🌱 Mushroom Grass Seeds x10'],
+                station: 'Demon/Crimson Altar',
+                alt: 'Break 3 mushroom trees',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Crabulon'
+            },
+            {
+                icon: '🧠', name: 'The Hive Mind', phase: 'pre', hp: '5,500 / 8,800 / 11,000 / 13,200',
+                desc: 'Corrupt hive of rotting flesh and dark magic. Corruption variant.',
+                summon: 'Terrible Experiment',
+                recipe: ['🟣 Rotten Chunk x20', '⬛ Demonite Bar x10', '🐛 Shadow Scale x5'],
+                station: 'Demon Altar',
+                alt: 'Break 3 Shadow Orbs',
+                wiki: 'https://calamitymod.wiki.gg/wiki/The_Hive_Mind'
+            },
+            {
+                icon: '🩸', name: 'The Perforators', phase: 'pre', hp: '6,000 / 9,600 / 12,000 / 14,400',
+                desc: 'Three massive crimson worms sharing a hive mind. Crimson variant.',
+                summon: 'Bloody Worm Food',
+                recipe: ['🔴 Vertebra x20', '🔴 Crimtane Bar x10', '🩸 Tissue Sample x5'],
+                station: 'Crimson Altar',
+                alt: 'Break 3 Crimson Hearts',
+                wiki: 'https://calamitymod.wiki.gg/wiki/The_Perforators'
+            },
+            {
+                icon: '👾', name: 'The Slime God', phase: 'pre', hp: '8,500 / 13,600 / 17,000 / 20,400',
+                desc: 'Eldritch slime trio that achieved godhood through consumption.',
+                summon: 'Overloaded Sludge',
+                recipe: ['⚪ Purified Gel x50', '🟣 Blighted Gel x30', '☀️ Core of Sunlight x1'],
+                station: 'Demon/Crimson Altar',
+                alt: 'Kill 100 slimes in Hallow/Corruption/Crimson',
+                wiki: 'https://calamitymod.wiki.gg/wiki/The_Slime_God'
+            },
+            
+            // HARDMODE
+            {
+                icon: '❄️', name: 'Cryogen', phase: 'early', hp: '18,000 / 28,800 / 36,000 / 43,200',
+                desc: 'Frozen monstrosity seeking to freeze the world in eternal winter.',
+                summon: 'Cryo Key',
+                recipe: ['💎 Essence of Crystal x5', '⚪ Soul of Light x5', '❄️ Ice Block x50'],
+                station: 'Mythril Anvil',
+                alt: 'Kill 50 ice enemies in Hardmode',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Cryogen'
+            },
+            {
+                icon: '🌊', name: 'Aquatic Scourge', phase: 'early', hp: '35,000 / 56,000 / 70,000 / 84,000',
+                desc: 'Hydrated cousin of Desert Scourge, mutated by sulphuric waters.',
+                summon: 'Seafood',
+                recipe: ['⚙️ Aerialite Bar x5', '⭐ Starfish x10', '🐚 Coral x15'],
+                station: 'Mythril Anvil',
+                alt: 'Kill 100 sea enemies',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Aquatic_Scourge'
+            },
+            {
+                icon: '🔥', name: 'Brimstone Elemental', phase: 'early', hp: '42,000 / 67,200 / 84,000 / 100,800',
+                desc: 'Powerful fire spirit residing in the Brimstone Crag.',
+                summon: 'Charred Idol',
+                recipe: ['🔥 Essence of Chaos x10', '🔴 Hellstone Bar x20', '🌹 Fireblossom x30'],
+                station: 'Mythril Anvil',
+                alt: 'Kill 50 enemies in Brimstone Crag',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Brimstone_Elemental'
+            },
+            {
+                icon: '⚫', name: 'Calamitas Clone', phase: 'mid', hp: '55,000 / 88,000 / 110,000 / 132,000',
+                desc: 'Shadowy clone of the witch Calamitas, testing your strength.',
+                summon: 'Eye of Desolation',
+                recipe: ['🔥 Essence of Chaos x15', '👁️ Black Lens x3', '👁️ Soul of Sight x5'],
+                station: 'Mythril Anvil',
+                alt: 'Kill 100 Underworld enemies in Hardmode',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Calamitas_Clone'
+            },
+            {
+                icon: '🐋', name: 'Leviathan & Anahita', phase: 'mid', hp: '72,000 / 115,200 / 144,000 / 172,800',
+                desc: 'Siren and her massive sea guardian lurking in ocean depths.',
+                summon: 'Lure of the Abyss',
+                recipe: ['🐋 Leviathan Scale x5', '🎣 Abyssal Amulet x1', '🔬 Depth Cells x20'],
+                station: 'Mythril Anvil',
+                alt: 'Fish in Abyss with 50% power post-Golem',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Leviathan_and_Anahita'
+            },
+            {
+                icon: '⭐', name: 'Astrum Aureus', phase: 'mid', hp: '85,000 / 136,000 / 170,000 / 204,000',
+                desc: 'Fallen star infected by Astral Infection, a walking constellation.',
+                summon: 'Astral Beacon',
+                recipe: ['⭐ Astral Ore x30', '✨ Stardust x50', '⭐ Fallen Star x25'],
+                station: 'Mythril Anvil',
+                alt: 'Kill 100 astral enemies',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Astrum_Aureus'
+            },
+            {
+                icon: '🦠', name: 'Plaguebringer Goliath', phase: 'mid', hp: '95,000 / 152,000 / 190,000 / 228,000',
+                desc: 'Massive cyborg wasp spreading the Jungle Plague.',
+                summon: 'Abomination',
+                recipe: ['🦠 Infected Armor Plating x5', '🔬 Plague Cell Canister x50', '💀 Soul of Plight x10'],
+                station: 'Mythril Anvil',
+                alt: 'Kill 100 Jungle enemies post-Plantera',
+                wiki: 'https://calamitymod.wiki.gg/wiki/The_Plaguebringer_Goliath'
+            },
+            {
+                icon: '🤖', name: 'Ravager', phase: 'late', hp: '110,000 / 176,000 / 220,000 / 264,000',
+                desc: 'Mechanical monstrosity constructed from god remains.',
+                summon: 'Ancient Medallion',
+                recipe: ['🥩 Flesh Block x100', '🦴 Bone x50', '👻 Soul of Fright x10'],
+                station: 'Lihzahrd Altar',
+                alt: 'Found in Jungle Temple chests',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Ravager'
+            },
+            {
+                icon: '🌌', name: 'Astrum Deus', phase: 'late', hp: '140,000 / 224,000 / 280,000 / 336,000',
+                desc: 'Serpent of fallen stars commanding the Astral Infection.',
+                summon: 'Starcore',
+                recipe: ['⭐ Astrum Aureus Cell x10', '⭐ Astral Bar x20', '✨ Stardust x100'],
+                station: 'Cosmic Anvil',
+                alt: 'Kill 3 astral enemy types 50x each',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Astrum_Deus'
+            },
+            
+            // GODSEEKER MODE
+            {
+                icon: '🔥', name: 'Profaned Guardians', phase: 'god', hp: '180,000 / 288,000 / 360,000 / 432,000',
+                desc: 'Three sentinels protecting the Profaned Flame.',
+                summon: 'Profaned Shard',
+                recipe: ['🔥 Unholy Essence x20', '💎 Divine Geode x10', '☀️ Core of Sunlight x15'],
+                station: 'Cosmic Anvil',
+                alt: 'Enter Hallow during day post-Moon Lord',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Profaned_Guardians'
+            },
+            {
+                icon: '☀️', name: 'Providence', phase: 'god', hp: '240,000 / 384,000 / 480,000 / 576,000',
+                desc: 'Burning goddess of the Profaned Flame, guardian of the world core.',
+                summon: 'Profaned Core',
+                recipe: ['🔥 Unholy Essence x30', '💎 Divine Geode x20', '☀️ Core of Sunlight x25'],
+                station: 'Cosmic Anvil',
+                alt: 'Use in Hallow/Underworld during day',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Providence,_the_Profaned_Goddess'
+            },
+            {
+                icon: '🐍', name: 'Sentinels of the Devourer', phase: 'god', hp: '100,000 / 160,000 / 200,000 / 240,000 each',
+                desc: 'Three cosmic guardians: Storm Weaver, Ceaseless Void, Signus.',
+                summon: 'Rune of Kos',
+                recipe: ['🌌 Cosmilite Bar x10', '🌙 Essence of Moonlight x20', '⚫ Soul of Night x20'],
+                station: 'Cosmic Anvil',
+                alt: 'Drop from Devourer on first kill',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Sentinels_of_the_Devourer'
+            },
+            {
+                icon: '👻', name: 'Polterghast', phase: 'god', hp: '300,000 / 480,000 / 600,000 / 720,000',
+                desc: 'Tortured spirit haunting the deep abyss, feeding on drowned souls.',
+                summon: 'Necroplasmic Beacon',
+                recipe: ['💀 Phantoplasm x20', '👻 Ruinous Soul x15', '👻 Ectoplasm x30'],
+                station: 'Cosmic Anvil',
+                alt: 'Kill 100 Dungeon enemies post-Moon Lord',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Polterghast'
+            },
+            {
+                icon: '🌑', name: 'The Devourer of Gods', phase: 'god', hp: '1.8M / 2.88M / 3.6M / 4.32M',
+                desc: 'Cosmic serpent consuming reality itself. Final challenge before Yharon.',
+                summon: 'Cosmic Worm',
+                recipe: ['🐍 Cosmilite Slag x50', '🌙 Essence of Moonlight x30', '💪 Soul of Might x20', '👻 Soul of Fright x20', '👁️ Soul of Sight x20'],
+                station: 'Cosmic Anvil',
+                alt: 'Kill 100 Abyss layer 4 enemies',
+                wiki: 'https://calamitymod.wiki.gg/wiki/The_Devourer_of_Gods'
+            },
+            {
+                icon: '🐉', name: 'Jungle Dragon, Yharon', phase: 'god', hp: '3M / 4.8M / 6M / 7.2M',
+                desc: 'Yharim\'s loyal pet, transformed into a beast of destruction.',
+                summon: 'Dragon Egg',
+                recipe: ['🐉 Yharon Soul Fragment x5', '☀️ Darksun Fragment x10', '⚫ Core of Calamity x1', '☀️ Essence of Sunlight x50'],
+                station: 'Cosmic Anvil',
+                alt: 'Kill 200 Jungle enemies post-Devourer',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Jungle_Dragon,_Yharon'
+            },
+            
+            // EXO TIER
+            {
+                icon: '🤖', name: 'The Fabricational Quartet', phase: 'exo', hp: '4.2M / 6.72M / 8.4M / 10.08M',
+                desc: 'Draedon\'s four masterpieces: Artemis, Apollo, Ares, and Hypnos.',
+                summon: 'Exo Mechanical Worm',
+                recipe: ['💠 Exo Prism x5', '🔩 Dubious Plating x30', '✨ Ascendant Spirit Essence x5', '🌌 Cosmilite Bar x20', '⚜️ Auric Bar x10'],
+                station: 'Draedon\'s Forge',
+                alt: 'Use Draedon\'s Remote in Cybernetic Research Center',
+                wiki: 'https://calamitymod.wiki.gg/wiki/The_Fabricational_Quartet'
+            },
+            {
+                icon: '👑', name: 'Supreme Calamitas', phase: 'exo', hp: '8M / 12.8M / 16M / 19.2M',
+                desc: 'The witch Calamitas at her full power. The ultimate test.',
+                summon: 'Eye of Extinction',
+                recipe: ['🐉 Yharon Soul Fragment x20', '☀️ Darksun Fragment x30', '⚫ Shadowspec Bar x20', '💠 Exo Prism x10', '✨ Ascendant Spirit Essence x10'],
+                station: 'Draedon\'s Forge',
+                alt: 'Speak to Calamitas post-Exo Mechs',
+                wiki: 'https://calamitymod.wiki.gg/wiki/Supreme_Calamitas'
+            }
+        ];
+
+        // RENDER BOSSES
+        function renderBosses() {
+            const list = document.getElementById('bossList');
+            const phaseColors = {
+                pre: 'phase-pre', early: 'phase-early', mid: 'phase-mid',
+                late: 'phase-late', god: 'phase-god', exo: 'phase-exo'
+            };
+            const phaseNames = {
+                pre: 'Pre-Hardmode', early: 'Early Hardmode', mid: 'Mid Hardmode',
+                late: 'Late Hardmode', god: 'Godseeker Mode', exo: 'Exo Tier'
+            };
+            
+            list.innerHTML = bosses.map(b => `
+                <div class="boss-item" onclick="askWiki('${b.wiki}', '${b.name}', '${b.icon}')">
+                    <div class="boss-icon-wrap">${b.icon}</div>
+                    <div class="boss-content">
+                        <div class="boss-header">
+                            <div class="boss-name">${b.name}</div>
+                            <div class="boss-phase ${phaseColors[b.phase]}">${phaseNames[b.phase]}</div>
+                        </div>
+                        <div class="boss-hp">❤️ ${b.hp}</div>
+                        <div class="boss-desc">${b.desc}</div>
+                        <div class="spawn-box">
+                            <div class="spawn-title">📋 SUMMONING ITEM</div>
+                            <div class="spawn-item">${b.summon}</div>
+                            <div class="recipe">
+                                ${b.recipe.map(r => `<span class="ingredient">${r}</span>`).join('<span style="color: var(--p); font-weight: 800;">+</span>')}
+                            </div>
+                            <div class="craft-station">@ ${b.station}</div>
+                            <div class="alt-spawn">Alternative: ${b.alt}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // NAVIGATION
+        function show(id, btnElement) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            if(id === 'bosses') renderBosses();
+        }
+
+        // WIKI LOADER (direct for wiki section)
+        function loadWiki(url) {
+            document.getElementById('wf').src = url;
+            document.querySelectorAll('#wiki .fbn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // SEARCH
+        function search() {
+            const q = document.getElementById('sq').value.toLowerCase();
+            if(q.length < 2) return;
+            const b = bosses.find(x => x.name.toLowerCase().includes(q));
+            if(b) {
+                show('bosses');
+                renderBosses();
+                setTimeout(() => {
+                    const el = Array.from(document.querySelectorAll('.boss-name')).find(x => x.textContent === b.name);
+                    if(el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
+                }, 100);
+            }
+        }
+
+        // CRAFTING SIMULATOR
+        const mats = ['⚙️','🔩','💎','🔥','❄️','⚡','🌿','💀','👻','🌌','⭐','🐍','🐉','🤖','⚜️','✨'];
+        
+        function tg(s) {
+            if(s.classList.contains('filled')) {
+                s.classList.remove('filled');
+                s.textContent = '';
+            } else {
+                s.classList.add('filled');
+                s.textContent = mats[Math.floor(Math.random() * mats.length)];
+            }
+            check();
+        }
+
+        function cc() {
+            document.querySelectorAll('.slot').forEach(s => {
+                s.classList.remove('filled');
+                s.textContent = '';
+            });
+            document.getElementById('res').textContent = '❓';
+            document.getElementById('rd').innerHTML = '<p style="color: var(--m); font-weight: 600;">Select a recipe or add materials</p>';
+            document.getElementById('cs').textContent = '✋ Hand';
+        }
+
+        function check() {
+            const f = document.querySelectorAll('.slot.filled').length;
+            const r = document.getElementById('res');
+            if(f === 0) r.textContent = '❓';
+            else if(f >= 5) {
+                r.textContent = '⚔️';
+                document.getElementById('rd').innerHTML = '<h4 style="color: var(--a); font-family: Cinzel; margin-bottom: 0.5rem;">Exoblade</h4><p style="color: var(--m); font-weight: 600;">4,500 dmg • Dimension-cutting strikes</p>';
+                document.getElementById('cs').textContent = '🔥 Draedon\'s Forge';
+            } else {
+                r.textContent = '🔨';
+                document.getElementById('rd').innerHTML = '<p style="color: var(--m); font-weight: 600;">Keep adding materials...</p>';
+            }
+        }
+
+        // RECIPE LOADERS
+        function setSlots(indices, icons, result, name, desc, station) {
+            cc();
+            const slots = document.querySelectorAll('.slot');
+            indices.forEach((idx, i) => {
+                slots[idx].classList.add('filled');
+                slots[idx].textContent = icons[i];
+            });
+            document.getElementById('res').textContent = result;
+            document.getElementById('rd').innerHTML = `<h4 style="color: var(--a); font-family: Cinzel; margin-bottom: 0.5rem;">${name}</h4><p style="color: var(--m); font-weight: 600; font-size: 0.9rem;">${desc}</p>`;
+            document.getElementById('cs').textContent = station;
+        }
+
+        function loadExo() {
+            setSlots([0,2,4,6,8], ['⚙️','⚙️','⚙️','⚙️','⚙️'], '⚔️', 'Exoblade', '4,500 dmg • Use Time: 15 • KB: 7.5<br>Materials: Exo Prism x5 + Cosmilite Bar x10 + Ark of Cosmos', '🔥 Draedon\'s Forge');
+        }
+
+        function loadHelm() {
+            setSlots([0,1,2,3,4,5], ['🤖','🤖','🤖','🤖','🤖','🤖'], '🤖', 'Exo Helmet', '128 Def (Full Set) • +50% dmg • +25% crit<br>Materials: Exo Prism x15 + Dubious Plating x30 + Auric Tesla Armor', '🔥 Draedon\'s Forge');
+        }
+
+        function loadAuric() {
+            setSlots([0,4,8], ['⚜️','⚜️','⚜️'], '⚜️', 'Auric Bar', 'Endgame crafting material<br>Materials: Auric Ore x5 + Yharon Soul Fragment x1', '⚡ Cosmic Anvil');
+        }
+
+        function loadShadow() {
+            setSlots([0,3,6], ['🔥','❄️','🐉'], '⚫', 'Shadowspec Bar', 'Ultimate crafting material<br>Materials: Nightmare Fuel x5 + Endothermic Energy x5 + Yharon Soul Fragment x3', '⚡ Cosmic Anvil');
+        }
+
+        function loadAsc() {
+            setSlots([0,2,4,6,8], ['⚫','⚪','☀️','🌙','✨'], '✨', 'Ascendant Spirit Essence', 'Exo-tier crafting material<br>Materials: Soul of Night x5 + Soul of Light x5 + Essence Sunlight x3 + Essence Moonlight x3', '⚡ Cosmic Anvil');
+        }
+
+        // KONAMI CODE
+        let k = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+        let ki = 0;
+        document.addEventListener('keydown', e => {
+            if(e.key === k[ki]) {
+                ki++;
+                if(ki === k.length) {
+                    document.body.style.animation = 'shake 0.5s';
+                    setTimeout(() => alert('🎮 GOD MODE! All recipes unlocked!'), 500);
+                    ki = 0;
+                }
+            } else ki = 0;
+        });
+
+        // INIT
+        renderBosses();
+    
+
+        // REAL AI CHATBOT SYSTEM using Puter.js
+        let chatHistory = [];
+        let isProcessing = false;
+
+        const SYSTEM_PROMPT = `You are CalamityBot, an AI assistant specialized EXCLUSIVELY in Terraria and the Calamity Mod. 
+
+RULES:
+1. ONLY answer questions related to Terraria, Calamity Mod, or Calamity's lore/characters (Yharim, Yharon, Draedon, Calamitas, etc.)
+2. If asked about ANYTHING else - politics, weather, other games, personal advice, coding help, etc. - you MUST respond with exactly: "no bruh"
+3. Be helpful, enthusiastic, and knowledgeable about boss strategies, crafting recipes, class setups, and progression
+4. Use emojis occasionally
+5. Keep responses concise but informative (2-4 sentences max)
+6. If unsure about specific Calamity info, say so honestly`;
+
+        function toggleChat() {
+            const widget = document.getElementById('chatWidget');
+            widget.classList.toggle('minimized');
+        }
+
+        async function sendMsg() {
+            if (isProcessing) return;
+
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addMsg(msg, 'user');
+            input.value = '';
+
+            showTyping();
+            isProcessing = true;
+
+            try {
+                const response = await puter.ai.chat(msg, {
+                    model: 'gpt-4o-mini',
+                    systemMessage: SYSTEM_PROMPT,
+                    history: chatHistory.map(h => ({ role: h.role, content: h.content }))
+                });
+
+                removeTyping();
+                const aiResponse = response.message?.content || response.content || response;
+
+                if (aiResponse.toLowerCase().includes('no bruh')) {
+                    addMsg('no bruh', 'bot', true);
+                } else {
+                    addMsg(aiResponse, 'bot');
+                }
+
+                chatHistory.push({ role: 'user', content: msg });
+                chatHistory.push({ role: 'assistant', content: aiResponse });
+                if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+
+            } catch (error) {
+                removeTyping();
+                addMsg("⚠️ AI is temporarily offline. Try asking about bosses, crafting, or items!", 'bot');
+            }
+
+            isProcessing = false;
+        }
+
+        function addMsg(text, sender, isNoBruh = false) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `msg ${sender}${isNoBruh ? ' nobruh' : ''}`;
+            div.textContent = text;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'typing';
+            div.id = 'typingIndicator';
+            div.innerHTML = '<span></span><span></span><span></span>';
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        if (window.innerWidth <= 768) {
+            document.getElementById('chatWidget').classList.add('minimized');
+        }
+
+</script>
+
+    <!-- AI CHATBOT -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" onclick="toggleChat()">
+            <span>🤖 Calamity AI</span>
+            <span id="chatToggle">▼</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">👋 Ask me anything about Calamity Mod or Terraria! I'll help with bosses, crafting, items, strategies, and lore.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask about Calamity..." onkeypress="if(event.key==='Enter')sendMsg()">
+                <button onclick="sendMsg()">➤</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
